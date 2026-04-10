@@ -1,0 +1,13 @@
+{
+  "name": "tps-extension",
+  "sources": [
+    { "dir": ".", "subdirs": false }
+  ],
+  "package-specs": [
+    { "module": "esmodule", "in-source": true }
+  ],
+  "suffix": ".js",
+  "bs-dependencies": [
+    "@mariozechner/rescript-pi-extensions"
+  ]
+}

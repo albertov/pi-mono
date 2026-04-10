@@ -1,0 +1,11 @@
+{
+  "name": "@mariozechner/rescript-pi-extensions",
+  "sources": [
+    { "dir": "src", "subdirs": true },
+    { "dir": "examples", "subdirs": true }
+  ],
+  "package-specs": [
+    { "module": "esmodule", "in-source": true }
+  ],
+  "suffix": ".js"
+}
