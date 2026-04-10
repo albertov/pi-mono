@@ -238,3 +238,33 @@ git pull --rebase && git push
 
 ### User override
 If the user instructions conflict with rules set out here, ask for confirmation that they want to override the rules. Only then execute their instructions.
+
+## Nix Build Maintenance
+
+The `flake.nix` produces a hermetic bun-compiled `pi` binary. Certain upstream changes require manual nix updates.
+
+### When dependencies change (any `package.json` modified)
+1. Regenerate lockfile: `bun install`
+2. Discover new hash: `nix build .#node_modules_updater` (fails with correct hash in error)
+3. Update `nix/hashes.json` with the new hash for your platform
+4. Verify: `nix build && result/bin/pi --version`
+
+### When workspace packages are added or removed
+1. Update `nix/workspace-packages.nix` with the new `package.json` path
+2. If the new package is in the coding-agent build chain, also update `nix/pi.nix`:
+   - Add `src/` and `tsconfig.build.json` to the source fileset
+   - Add a `tsgo` build step in the correct dependency order
+3. Regenerate lockfile and rehash (see above)
+
+### When asset files change in coding-agent
+The nix build manually copies assets since `--ignore-scripts` skips npm lifecycle scripts. If new asset types or directories are added beyond the current set (`*.json`, `*.png`, `*.html`, `*.css`, `*.js`), update the copy commands in `nix/pi.nix` buildPhase and installPhase.
+
+### When updating `flake.lock` (`nix flake update`)
+A new nixpkgs may ship a different bun version, producing different `node_modules` output. Rehash after any flake lock update.
+
+### Key files
+- `nix/workspace-packages.nix` - shared list of workspace package.json paths
+- `nix/hashes.json` - per-platform FOD hashes (only populated platforms build)
+- `nix/node_modules.nix` - FOD: hermetic `bun install`
+- `nix/pi.nix` - build: tsgo compile + `bun build --compile`
+- `nix/scripts/canonicalize-node-modules.ts` - deterministic bun symlink normalization
