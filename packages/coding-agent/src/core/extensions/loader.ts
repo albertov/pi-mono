@@ -292,10 +292,11 @@ function createExtensionAPI(
 async function loadExtensionModule(extensionPath: string) {
 	const jiti = createJiti(import.meta.url, {
 		moduleCache: false,
-		// In Bun binary: use virtualModules so bundled pi-* packages resolve from the
-		// binary, and tryNative so extensions can import their own node_modules deps.
+		// In Bun binary: use virtualModules for bundled pi-* packages and tryNative: false
+		// so jiti handles ALL resolution. This ensures virtualModules are used for pi-*
+		// imports while jiti's standard resolver handles extension deps from node_modules.
 		// In Node.js/dev: use aliases to resolve to workspace package paths.
-		...(isBunBinary ? { virtualModules: VIRTUAL_MODULES } : { alias: getAliases() }),
+		...(isBunBinary ? { virtualModules: VIRTUAL_MODULES, tryNative: false } : { alias: getAliases() }),
 	});
 
 	const module = await jiti.import(extensionPath, { default: true });
