@@ -1,0 +1,4 @@
+# ReScript build artifacts
+lib/
+*.js
+node_modules/
