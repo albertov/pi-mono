@@ -15,4 +15,5 @@ root:
   (root + "/packages/coding-agent/examples/extensions/custom-provider-anthropic/package.json")
   (root + "/packages/coding-agent/examples/extensions/custom-provider-gitlab-duo/package.json")
   (root + "/packages/coding-agent/examples/extensions/custom-provider-qwen-cli/package.json")
+  (root + "/packages/rescript-pi-extensions/package.json")
 ]

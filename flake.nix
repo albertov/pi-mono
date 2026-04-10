@@ -42,6 +42,20 @@
         }
       );
 
+      checks = forEachSystem (
+        pkgs:
+        let
+          node_modules = pkgs.callPackage ./nix/node_modules.nix {
+            hash = hashes.${pkgs.system} or "";
+          };
+        in
+        {
+          tests = pkgs.callPackage ./nix/tests.nix {
+            inherit node_modules;
+          };
+        }
+      );
+
       devShells = forEachSystem (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
